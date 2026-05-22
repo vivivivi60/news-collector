@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#3B82F6">
+  <title>我的资讯库</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/dexie@3.2.4/dist/dexie.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- 页面内容由 JS 动态渲染 -->
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-item active" data-page="home">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">首页</span>
+    </button>
+    <button class="nav-item" data-page="add">
+      <span class="nav-icon">➕</span>
+      <span class="nav-label">添加</span>
+    </button>
+    <button class="nav-item" data-page="categories">
+      <span class="nav-icon">🏷️</span>
+      <span class="nav-label">兴趣</span>
+    </button>
+    <button class="nav-item" data-page="rss">
+      <span class="nav-icon">📡</span>
+      <span class="nav-label">RSS</span>
+    </button>
+  </nav>
+
+  <!-- 剪贴板检测弹窗 -->
+  <div class="modal" id="clipboardModal">
+    <div class="modal-content">
+      <h3>检测到链接</h3>
+      <p id="clipboardUrl" class="clipboard-url"></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="app.dismissClipboard()">忽略</button>
+        <button class="btn btn-primary" onclick="app.useClipboard()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/db.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
